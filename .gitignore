@@ -1,0 +1,8 @@
+node_modules/
+build/
+scripts/
+styles/
+templates/
+package-lock.json
+package.json
+yarn.lock
