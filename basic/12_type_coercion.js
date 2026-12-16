@@ -24,17 +24,22 @@
 // console.log({} + {});
 // console.log({ b: 3 } + { a: 2 });
 
-console.log([] == ![]);
-console.log([] === ![]);
-console.log([] != []);
-console.log([] !== []);
+// console.log([] == ![]);
+// console.log([] === ![]);
+// console.log([] != []);
+// console.log([] !== []);
 
-if (
-  function () {
-    return false;
-  }
-) {
-  console.log("hello");
-} else {
-  console.log("bye");
-}
+// if (
+//   function () {
+//     return false;
+//   }
+// ) {
+//   console.log("hello");
+// } else {
+//   console.log("bye");
+// }
+
+// if (!!!!!!"hello") {
+//   console.log(true === !!!!"hello");
+//   console.log("hello");
+// }

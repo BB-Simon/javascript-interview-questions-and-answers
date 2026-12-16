@@ -1,0 +1,12 @@
+console.log(typeof NaN);
+console.log(typeof Infinity);
+console.log(12n);
+console.log(0x12);
+console.log(typeof 0x12);
+console.log(typeof 12n);
+console.log(typeof /regex/);
+console.log(typeof function () {});
+// console.log(typeof () => {});
+console.log(typeof function A() {});
+console.log(typeof class A {});
+console.log(typeof typeof 12);
