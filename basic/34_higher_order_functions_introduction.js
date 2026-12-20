@@ -50,3 +50,5 @@ function validate(value, rules) {
 const logValue = (value) => console.log(value);
 
 // setTimeout(() => logValue("hello"), 1000);
+
+console.log(Array(4).fill(4));
