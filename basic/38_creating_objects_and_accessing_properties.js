@@ -43,11 +43,31 @@ const { data = [] } = response.data ?? {};
 // const [s, ...rest] = name;
 // console.log(s, rest); // S
 
-const myMap = new Map();
-myMap.set("name", "Simon");
-myMap.set("age", 30);
-myMap.set("email", "simon@gmail.com");
+// const myMap = new Map();
+// myMap.set("name", "Simon");
+// myMap.set("age", 30);
+// myMap.set("email", "simon@gmail.com");
 
-const [name, ...rest] = myMap;
-console.log(myMap); // undefined undefined undefined
-console.log(name, rest); // undefined undefined undefined
+// const [name, ...rest] = myMap;
+// console.log(myMap); // undefined undefined undefined
+// console.log(name, rest); // undefined undefined undefined
+
+// const user2 = user;
+// const user3 = structuredClone(user);
+// console.log(user2 === user);
+// console.log(user3 === user);
+const user2 = {
+  address: {
+    home: { street: "123 Main St" },
+    offic: { street: "456 Main St" },
+  },
+};
+
+const user3 = Object.assign({}, user, user2);
+user3.address.home.street = "789 Main St";
+user3.name = "Updated";
+console.log(user);
+console.log(user2);
+console.log(user3);
+console.log(user3 === user);
+console.log(user3 === user2);
