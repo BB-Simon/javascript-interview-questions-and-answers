@@ -119,3 +119,21 @@ const featureFlag = (() => {
 // unsubscribe();
 // console.log(featureFlag.isEnabled("darkMode"));
 // featureFlag.set("lightMode", true);
+
+function debouce(fn, delayMs) {
+  let timeoutId;
+
+  return function (...args) {
+    if (timeoutId) clearTimeout(timeoutId);
+    // timeoutId = setTimeout(() => fn(args), delayMs);
+    timeoutId = setTimeout(() => fn.apply(this, args), delayMs);
+  };
+}
+
+const search = debouce((query) => {
+  console.log(`Searching for ${query}`);
+}, 100);
+
+search("h");
+search("he");
+search("hel");
