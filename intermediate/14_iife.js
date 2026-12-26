@@ -13,7 +13,3 @@
 
 // const p2 = await Promise.resolve(2);
 // console.log(p2);
-
-(function () {
-  console.log("IIFE");
-})();
