@@ -108,7 +108,7 @@ const logger = {
 const memoize = (fn) => {
   const cache = new Map();
   return (n) => {
-    console.log("memoize", cache);
+    console.log(cache.size);
     if (!cache.has(n)) cache.set(n, fn(n));
     return cache.get(n);
   };
@@ -201,8 +201,8 @@ const add = (x) => x + 5;
 const multiply = (x) => x * 2;
 const substract = (x) => x - 3;
 
-const result = substract(multiply(add(10)));
-console.log(result);
+// const result = substract(multiply(add(10)));
+// console.log(result);
 
 const compose = (...fns) => {
   return (value) => {
@@ -210,6 +210,13 @@ const compose = (...fns) => {
   };
 };
 
-const result2 = compose(substract, multiply, add);
+// const result2 = compose(substract, multiply, add);
 
-console.log(result2(10));
+// console.log(result2(10));
+
+const fibSlow = (n) => {
+  return n < 2 ? n : fibSlow(n - 1) + fibSlow(n - 2);
+};
+
+const fib = memoize((n) => (n < 2 ? n : fib(n - 1) + fib(n - 2)));
+console.log(fib(50));
