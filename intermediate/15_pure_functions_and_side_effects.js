@@ -108,7 +108,6 @@ const logger = {
 const memoize = (fn) => {
   const cache = new Map();
   return (n) => {
-    console.log(cache.size);
     if (!cache.has(n)) cache.set(n, fn(n));
     return cache.get(n);
   };
@@ -218,5 +217,34 @@ const fibSlow = (n) => {
   return n < 2 ? n : fibSlow(n - 1) + fibSlow(n - 2);
 };
 
-const fib = memoize((n) => (n < 2 ? n : fib(n - 1) + fib(n - 2)));
-console.log(fib(50));
+// const fib = memoize((n) => (n < 2 ? n : fib(n - 1) + fib(n - 2)));
+// console.log(fib(50));
+
+const memoizeWith = (fn, keyResolver = (...args) => JSON.stringify(args)) => {
+  const cache = new Map();
+  return function (...args) {
+    const key = keyResolver(...args);
+    if (!cache.has(key)) {
+      cache.set(key, fn.apply(this, args));
+    }
+
+    return cache.get(key);
+  };
+};
+
+const makeKey = (...args) => {
+  if (Array.isArray(args) && args.length) {
+    return args.join("_");
+  }
+  return args;
+};
+const shippingCost = memoizeWith((wieghtKg, country, express) => {
+  console.log("Computing...");
+  const base = country === "USA" ? 5 : 15;
+
+  return base + wieghtKg * 2 + (express ? 10 : 0);
+}, makeKey);
+
+console.log(shippingCost(10, "USA", false));
+console.log(shippingCost(10, "DE", false));
+console.log(shippingCost(10, "USA", false));
