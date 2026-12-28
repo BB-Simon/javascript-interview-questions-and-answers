@@ -103,3 +103,50 @@ const fn = function () {};
 // console.log(User.__proto__ == User.prototype);
 // console.log(User.__proto__ == Function.prototype);
 // console.log(user.prototype);
+
+function User(x, y) {
+  this.x = x;
+  this.y = y;
+}
+
+User.prototype.greet = function () {
+  console.log("Hello");
+};
+
+// const u = new User("Simon", "Doe");
+// console.log(Object.hasOwn(u, "greet"));
+
+function myNew(Costructor, ...args) {
+  // 1 and 2 create empty object and link it to prototype
+
+  const obj = Object.create(Costructor.prototype);
+
+  // 3 call constructor with this bound
+  const result = Costructor.apply(obj, args);
+
+  // 4 return result if it is an object
+
+  const isObj =
+    (typeof result !== null && typeof result === "object") || typeof result === "function";
+
+  return isObj ? result : obj;
+}
+
+// const u = myNew(User, "Simon", "Doe");
+// console.log(u);
+// console.log(Object.hasOwn(u, "greet"));
+// console.log(u.__proto__ === User.prototype);
+
+const u = {
+  name: "Jane",
+  describe() {
+    console.log(this.name);
+    return {
+      name: this.name,
+      age: 23,
+    };
+  },
+};
+
+console.log(Object.hasOwn(u, "describe"));
+console.log(JSON.stringify(u, ["age"]));
