@@ -144,10 +144,47 @@ function notifyAll(notifires, user, message) {
   return notifires.map((notify) => notify.send(user, message));
 }
 
-console.log(
-  notifyAll(
-    [emailNotifire, new SmsNotifire(), slackNotifire],
-    { email: "test@test.com", phone: "123456789", handle: "test" },
-    "Hello",
-  ),
-);
+// console.log(
+//   notifyAll(
+//     [emailNotifire, new SmsNotifire(), slackNotifire],
+//     { email: "test@test.com", phone: "123456789", handle: "test" },
+//     "Hello",
+//   ),
+// );
+
+class Money {
+  static CURRENCIES = ["USD", "EUR", "EGP"];
+
+  constructor(cents, currency) {
+    if (!Money.CURRENCIES.includes(currency)) {
+      throw new RangeError("Unsuppoerted currency: ", currency);
+    }
+
+    this.cents = cents;
+    this.currency = currency;
+  }
+
+  static fromDecimal(amount, currency) {
+    return new Money(Math.round(amount * 100), currency);
+  }
+
+  static zero(currency) {
+    return new Money(0, currency);
+  }
+
+  add(other) {
+    if (other.currency !== this.currency) throw new Error("Currency mismatch");
+    return new Money(this.cents + other.cents, this.currency);
+  }
+
+  toString() {
+    console.log("toString() is called");
+    return `${(this.cents / 100).toFixed(2)} ${this.currency}`;
+  }
+}
+
+let total = Money.fromDecimal(0.2, "USD");
+console.log(String(total));
+total = total.add(Money.fromDecimal(0.1, "USD"));
+console.log(String(total));
+console.log(Money.zero("USD").toString());
