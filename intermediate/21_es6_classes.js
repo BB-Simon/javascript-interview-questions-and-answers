@@ -79,3 +79,45 @@ class Thermostat {
 // console.log(thermo.target);
 // console.log(Object.keys(thermo));
 // console.log(Object.hasOwn(thermo, "target"));
+
+class Shape {
+  erea() {
+    throw new Error("Not implemented");
+  }
+
+  describe() {
+    return `${this?.constructor?.name} with erea ${this.erea().toFixed(2)}`;
+  }
+}
+
+// const s = new Shap();
+// console.log(s.describe());
+// console.log(s.erea());
+
+class Circle extends Shape {
+  constructor(radius) {
+    super();
+    this.radius = radius;
+  }
+  erea() {
+    return Math.PI * this.radius ** 2;
+  }
+}
+
+class Squire extends Shape {
+  constructor(width, height) {
+    super();
+    this.width = width;
+    this.height = height;
+  }
+
+  erea() {
+    return this.width * this.height;
+  }
+}
+
+const shapes = [new Circle(2), new Squire(2, 3)];
+for (const shape of shapes) {
+  console.log(shape.describe());
+  console.log(shape.erea());
+}
