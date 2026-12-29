@@ -183,8 +183,64 @@ class Money {
   }
 }
 
-let total = Money.fromDecimal(0.2, "USD");
-console.log(String(total));
-total = total.add(Money.fromDecimal(0.1, "USD"));
-console.log(String(total));
-console.log(Money.zero("USD").toString());
+// let total = Money.fromDecimal(0.2, "USD");
+// console.log(String(total));
+// total = total.add(Money.fromDecimal(0.1, "USD"));
+// console.log(String(total));
+// console.log(Money.zero("USD").toString());
+
+class Plugin {
+  static registry = new Map();
+  static register(name) {
+    Plugin.registry.set(name, this); // `this` = the class that called register
+    return this;
+  }
+
+  static create(name, options) {
+    const PluginClass = Plugin.registry.get(name);
+    if (!PluginClass) throw new Error("Unknown plugin: " + name);
+
+    return new PluginClass(options);
+  }
+
+  constructor(options) {
+    this.options = options;
+  }
+}
+
+class MarkdownPlugin extends Plugin {}
+class HTMLPlugin extends Plugin {}
+
+MarkdownPlugin.register("markdown");
+HTMLPlugin.register("html");
+
+// const markdownPlugin = Plugin.create("markdown", { x: 1 });
+
+// console.log(markdownPlugin);
+
+class Character {
+  constructor(name, health) {
+    this.name = name;
+    this.health = health;
+  }
+}
+
+class Warrior extends Character {
+  fight() {
+    return `${this.name} swings a sward`;
+  }
+}
+
+class Mage extends Character {
+  cast() {
+    return `${this.name} casts a spell`;
+  }
+}
+
+class Paladin extends Warrior {
+  cast() {
+    return `${this.name} casts a fireball`;
+  }
+}
+
+console.log(new Paladin("Jhon").cast());
