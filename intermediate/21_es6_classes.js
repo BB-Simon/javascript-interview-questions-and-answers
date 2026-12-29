@@ -116,8 +116,38 @@ class Squire extends Shape {
   }
 }
 
-const shapes = [new Circle(2), new Squire(2, 3)];
-for (const shape of shapes) {
-  console.log(shape.describe());
-  console.log(shape.erea());
+// const shapes = [new Circle(2), new Squire(2, 3)];
+// for (const shape of shapes) {
+//   console.log(shape.describe());
+//   console.log(shape.erea());
+// }
+
+const emailNotifire = {
+  send(user, message) {
+    return `Emal to ${user.email} : ${message}`;
+  },
+};
+
+class SmsNotifire {
+  send(user, message) {
+    return `SMS to ${user.phone} : ${message}`;
+  }
 }
+
+const slackNotifire = {
+  send(user, message) {
+    return `Slack DM to @${user.handle}: ${message}`;
+  },
+};
+
+function notifyAll(notifires, user, message) {
+  return notifires.map((notify) => notify.send(user, message));
+}
+
+console.log(
+  notifyAll(
+    [emailNotifire, new SmsNotifire(), slackNotifire],
+    { email: "test@test.com", phone: "123456789", handle: "test" },
+    "Hello",
+  ),
+);
