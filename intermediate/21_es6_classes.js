@@ -219,9 +219,10 @@ HTMLPlugin.register("html");
 // console.log(markdownPlugin);
 
 class Character {
-  constructor(name, health) {
+  constructor(name, health, power) {
     this.name = name;
     this.health = health;
+    this.power = power;
   }
 }
 
@@ -239,8 +240,48 @@ class Mage extends Character {
 
 class Paladin extends Warrior {
   cast() {
-    return `${this.name} casts a fireball`;
+    return `${this.name} casts a fireball, and ${this.health} with ${this.power} power`;
   }
 }
 
-console.log(new Paladin("Jhon").cast());
+// console.log(new Paladin("Jhon", "good", 100).cast());
+
+const canFight = (state) => ({
+  fight: () => `${state.name} swings a sward`,
+});
+
+const canCast = (state) => ({
+  cast: (spell = "fireball") => {
+    if (state.mana < 10) return `${state.name} is out of mana`;
+    state.mana -= 10;
+    return `${state.name} casts ${spell} (mana left: ${state.mana})`;
+  },
+});
+
+const canHeal = (state) => ({
+  heal: (amount) => {
+    state.health = Math.min(100, state.health + amount);
+
+    return `${state.name} heals to ${state.health}`;
+  },
+});
+
+function createPaladin(name) {
+  const state = { name, health: 80, mana: 20 };
+
+  return Object.freeze({
+    ...canFight(state),
+    ...canCast(state),
+    ...canHeal(state),
+    get status() {
+      return { ...state };
+    },
+  });
+}
+
+const paladin = createPaladin("Jhon");
+console.log(paladin.status);
+console.log(paladin.fight());
+console.log(paladin.cast());
+console.log(paladin.cast("iceball"));
+console.log(paladin.heal(20));
