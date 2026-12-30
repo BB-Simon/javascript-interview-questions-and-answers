@@ -49,4 +49,31 @@ const toSlug = (str) => str.replaceAll(" ", "_");
 
 const slugify = pipe(trim, toLower, collapseSpaces, toSlug);
 
-console.log(slugify("   Hello World   "));
+// console.log(slugify("   Hello World   "));
+
+// Immutable update
+const state = {
+  user: { name: "Ada", preferences: { theme: "light" } },
+  todos: [{ id: 1, done: false }],
+};
+
+function toggleTodo(currentState, todoId) {
+  return {
+    ...currentState,
+    todos: currentState.todos.map((todo) => {
+      if (todo.id === todoId) {
+        return {
+          ...todo,
+          done: !todo.done,
+        };
+      }
+      return todo;
+    }),
+  };
+}
+
+const newState = toggleTodo(state, 1);
+console.log(newState);
+console.log(state);
+console.log(newState.user === state.user);
+console.log(newState.todos === state.todos);
