@@ -279,9 +279,35 @@ function createPaladin(name) {
   });
 }
 
-const paladin = createPaladin("Jhon");
-console.log(paladin.status);
-console.log(paladin.fight());
-console.log(paladin.cast());
-console.log(paladin.cast("iceball"));
-console.log(paladin.heal(20));
+// const paladin = createPaladin("Jhon");
+// console.log(paladin.status);
+// console.log(paladin.fight());
+// console.log(paladin.cast());
+// console.log(paladin.cast("iceball"));
+// console.log(paladin.heal(20));
+
+class OrderService {
+  constructor({ orderRepository, paymentGateway, notifire }) {
+    this.orderRepository = orderRepository;
+    this.paymentGateway = paymentGateway;
+    this.notifire = notifire;
+  }
+
+  async placeOrder(order) {
+    const payment = await this.paymentGateway.charge(order.totalCents);
+    const saved = await this.orderRepository.save({ ...order, paymentId: payment.id });
+
+    await this.notifire.send(order.customerEmail, `Order: ${saved.id} confirmed`);
+    return saved;
+  }
+}
+
+const fakeDeps = {
+  orderRepository: { save: async (order) => ({ ...order, id: "ord_1" }) },
+  paymentGateway: { charge: async () => ({ id: "pay_1" }) },
+  notifire: { send: async (to, msg) => console.log(`Notify ${to}: ${msg}`) },
+};
+
+new OrderService(fakeDeps)
+  .placeOrder({ totalCents: 2500, customerEmail: "john@example.com" })
+  .then((order) => console.log(order));
