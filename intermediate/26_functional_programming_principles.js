@@ -73,7 +73,32 @@ function toggleTodo(currentState, todoId) {
 }
 
 const newState = toggleTodo(state, 1);
-console.log(newState);
-console.log(state);
-console.log(newState.user === state.user);
-console.log(newState.todos === state.todos);
+// console.log(newState);
+// console.log(state);
+// console.log(newState.user === state.user);
+// console.log(newState.todos === state.todos);
+
+const deepFreeze = (obj, seen = new WeakSet()) => {
+  if (
+    obj &&
+    (typeof obj === "object" || typeof obj === "function") &&
+    !Object.isFrozen(obj) &&
+    !seen.has(obj)
+  ) {
+    Object.freeze(obj);
+    seen.add(obj);
+    for (const key of Reflect.ownKeys(obj)) {
+      deepFreeze(obj[key]);
+    }
+  }
+  return obj;
+};
+
+const frozenApi = deepFreeze({ api: { url: "https://api.com", retries: 3 }, key: "123456" });
+
+try {
+  frozenApi.key = "000";
+  // frozenApi.api.url = "https://new-api.com";
+} catch (e) {
+  console.log(e.name, e.message);
+}
