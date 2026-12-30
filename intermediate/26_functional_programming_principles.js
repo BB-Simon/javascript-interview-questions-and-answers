@@ -1,0 +1,34 @@
+const orders = [
+  { id: 1, customer: "Ada", total: 120, status: "paid" },
+  { id: 2, customer: "Bob", total: 40, status: "pending" },
+  { id: 3, customer: "Ada", total: 80, status: "paid" },
+];
+
+// Imperative styie
+const totalPaidByCustomer = {};
+for (let i = 0; i < orders.length; i++) {
+  const order = orders[i];
+
+  if (order.status === "paid") {
+    if (!totalPaidByCustomer[order.customer]) {
+      totalPaidByCustomer[order.customer] = 0;
+    }
+    totalPaidByCustomer[order.customer] += order.total;
+  }
+}
+
+console.log(totalPaidByCustomer);
+
+// Functional style | Declarative style
+const totalPaidByCustomerDeclarative = orders
+  .filter((order) => order.status === "paid")
+  .reduce((total, { customer, total: amount }) => {
+    if (!total[customer]) total[customer] = 0;
+
+    return {
+      ...total,
+      [customer]: total[customer] + amount,
+    };
+  }, {});
+
+console.log(totalPaidByCustomerDeclarative);
