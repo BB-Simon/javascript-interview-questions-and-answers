@@ -94,11 +94,45 @@ const deepFreeze = (obj, seen = new WeakSet()) => {
   return obj;
 };
 
-const frozenApi = deepFreeze({ api: { url: "https://api.com", retries: 3 }, key: "123456" });
+// const frozenApi = deepFreeze({ api: { url: "https://api.com", retries: 3 }, key: "123456" });
 
-try {
-  frozenApi.key = "000";
-  // frozenApi.api.url = "https://new-api.com";
-} catch (e) {
-  console.log(e.name, e.message);
+// try {
+//   frozenApi.key = "000";
+//   // frozenApi.api.url = "https://new-api.com";
+// } catch (e) {
+//   console.log(e.name, e.message);
+// }
+
+function composeMiddleware(...middlewares) {
+  return (context) => {
+    const dispatch = (index) => {
+      console.log(index);
+      const middleware = middlewares[index];
+      return middleware(context, () => dispatch(index + 1));
+    };
+
+    return dispatch(0);
+  };
 }
+
+const logger = (ctx, next) => {
+  ctx.logs.push("Logger started");
+  next();
+  ctx.logs.push("Logger ended");
+};
+
+const auth = (ctx, next) => {
+  ctx.logs.push("Auth");
+  if (ctx.user) {
+    next();
+  }
+};
+
+const handler = (ctx, next) => {
+  ctx.logs.push("Handler");
+};
+
+const ctx = { user: "Simon", logs: [] };
+composeMiddleware(logger, auth, handler)(ctx);
+
+// console.log(ctx.logs); // [ 'Logger started', 'Auth', 'Handler', 'Logger ended' ]
