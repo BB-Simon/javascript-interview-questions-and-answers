@@ -17,7 +17,7 @@ for (let i = 0; i < orders.length; i++) {
   }
 }
 
-console.log(totalPaidByCustomer);
+// console.log(totalPaidByCustomer);
 
 // Functional style | Declarative style
 const totalPaidByCustomerDeclarative = orders
@@ -31,4 +31,22 @@ const totalPaidByCustomerDeclarative = orders
     };
   }, {});
 
-console.log(totalPaidByCustomerDeclarative);
+// console.log(totalPaidByCustomerDeclarative);
+
+// function composition / pipe
+
+const pipe =
+  (...args) =>
+  (input) =>
+    args.reduce((res, fn) => {
+      return fn(res);
+    }, input);
+
+const trim = (str) => str.trim();
+const toLower = (str) => str.toLowerCase();
+const collapseSpaces = (str) => str.replace(/\s+/g, " ");
+const toSlug = (str) => str.replaceAll(" ", "_");
+
+const slugify = pipe(trim, toLower, collapseSpaces, toSlug);
+
+console.log(slugify("   Hello World   "));
