@@ -308,6 +308,31 @@ const fakeDeps = {
   notifire: { send: async (to, msg) => console.log(`Notify ${to}: ${msg}`) },
 };
 
-new OrderService(fakeDeps)
-  .placeOrder({ totalCents: 2500, customerEmail: "john@example.com" })
-  .then((order) => console.log(order));
+// new OrderService(fakeDeps)
+//   .placeOrder({ totalCents: 2500, customerEmail: "john@example.com" })
+//   .then((order) => console.log(order));
+
+const Serializable = (Base) =>
+  class extends Base {
+    toJSON() {
+      return { type: `${this.constructor.name}`, ...this };
+    }
+  };
+
+const Timestamped = (Base) =>
+  class extends Base {
+    constructor(...args) {
+      super(...args);
+      this.createdAt = new Date(0).toISOString();
+    }
+  };
+
+class Entity {
+  constructor(id) {
+    this.id = id;
+  }
+}
+
+class Invoice extends Serializable(Timestamped(Entity)) {}
+
+console.log(JSON.stringify(new Invoice("inv_1")));
